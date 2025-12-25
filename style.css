@@ -1,0 +1,221 @@
+/* Import stylish fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #ff9a9e,
+        #fad0c4,
+        #a1c4fd,
+        #c2e9fb,
+        #d4fc79,
+        #96e6a1
+    );
+    background-size: 600% 600%;
+    animation: gradientFlow 18s ease infinite;
+}
+
+body.dark {
+    background: linear-gradient(120deg, #020617, #0f172a, #1e293b);
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* PARTICLES */
+.particles::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+    animation: particlesMove 60s linear infinite;
+}
+
+@keyframes particlesMove {
+    to { background-position: 1000px 1000px; }
+}
+
+/* WAVES */
+.waves {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    animation: waveMove 12s linear infinite;
+}
+
+.wave2 {
+    animation-duration: 18s;
+    opacity: 0.15;
+}
+
+@keyframes waveMove {
+    to { transform: translateX(-50%); }
+}
+
+/* CONFETTI */
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* CARD - MODERN GLASSMORPHISM */
+.container {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 10;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+/* HEADING - MODERN FONT WITH GRADIENT */
+.container h1 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #ff758c, #ff7eb3, #6e8efb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    animation: headingWave 3s ease-in-out infinite alternate;
+}
+
+/* Inputs - bold and centered text */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700; /* bold text */
+    text-align: center; /* centered text */
+    transition: background 0.3s, border 0.3s;
+}
+
+.input-group input:focus {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid #ffffff;
+    outline: none;
+}
+
+/* Buttons */
+button {
+    padding: 12px 18px;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: #fff;
+    font-weight: 600;
+    margin: 10px 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#copyBtn {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* RESULTS AND BIRTHDAY - solid color for readability */
+.result, .birthday {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #222; /* dark color for bright mode */
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+    margin-top: 15px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Dark mode overrides */
+body.dark .result, 
+body.dark .birthday {
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+/* ERROR */
+.error {
+    color: #ff6b6b;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animations */
+@keyframes headingWave {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes headingFade {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultFade {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .input-group {
+        flex-direction: column;
+    }
+}

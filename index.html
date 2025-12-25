@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Age Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌌 Particles -->
+<div class="particles"></div>
+
+<!-- 🌊 Waves -->
+<div class="waves">
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+</div>
+
+<!-- 🎉 Confetti -->
+<canvas id="confetti"></canvas>
+
+<div class="container" role="main">
+    <h1>Age Calculator</h1>
+
+    <button id="darkToggle">🌙 Dark Mode</button>
+
+    <div class="input-group">
+        <input type="number" id="day" placeholder="Day" title="Enter day (1–31)">
+        <input type="number" id="month" placeholder="Month" title="Enter month (1–12)">
+        <input type="number" id="year" placeholder="Year" title="Enter full year (e.g. 2001)">
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="result" class="result hidden"></div>
+    <div id="birthday" class="birthday hidden"></div>
+
+    <button id="copyBtn" class="hidden">📋 Copy Age</button>
+</div>
+
+<!-- 🎧 Sound effects -->
+<audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+<audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+<audio id="toggleSound" src="https://assets.mixkit.co/active_storage/sfx/1115/1115-preview.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
